@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍜 美食补给站</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">🏠 返回主页</a>
+    </nav>
+
+    <!-- 顶部介绍 -->
+    <section class="food-banner">
+
+        <h1>🍜 美食补给站</h1>
+
+        <p>
+            在福州大学的探险旅程中，
+            美食永远是最重要的补给。
+        </p>
+
+        <p>
+            从食堂窗口到校园周边，
+            每一顿饭都藏着属于大学生活的记忆。
+        </p>
+
+    </section>
+
+    <!-- 主打推荐 -->
+    <section class="featured-food">
+
+        <img src="malatang.jpg" alt="麻辣烫">
+
+        <div>
+
+            <div class="food-badge">
+                🔥 DDL续命神器
+            </div>
+
+            <h2>DDL续命麻辣烫</h2>
+
+            <p>
+                当作业截止日期越来越近，
+                一碗热腾腾的麻辣烫总能重新唤醒战斗力。
+            </p>
+
+            <p>
+                宽面、丸子、鸡翅与蔬菜吸满汤汁，
+                热气升腾的瞬间，
+                疲惫似乎也被一起驱散了。
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- 肉食专区 -->
+    <h2 class="section-title">
+        🥩 肉食主义者专区
+    </h2>
+
+    <section class="food-grid">
+
+        <div class="food-card">
+
+            <img src="steak.jpg" alt="铁板牛排">
+
+            <h3>铁板牛排</h3>
+
+            <p>
+                牛排搭配意面和太阳蛋，
+                热腾腾上桌时仪式感拉满。
+            </p>
+
+        </div>
+
+        <div class="food-card">
+
+            <img src="braised.jpg" alt="卤肉饭">
+
+            <h3>卤肉饭套餐</h3>
+
+            <p>
+                番茄炒蛋配卤肉，
+                是很多同学心中的经典组合。
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- 宿舍生存指南 -->
+    <h2 class="section-title">
+        🍱 宿舍生存指南
+    </h2>
+
+    <section class="food-grid">
+
+        <div class="food-card">
+
+            <img src="chicken.jpg" alt="鸡排饭">
+
+            <h3>鸡排饭</h3>
+
+            <p>
+                金黄酥脆的鸡排覆盖整碗米饭，
+                是快乐碳水的代表。
+            </p>
+
+        </div>
+
+        <div class="food-card">
+
+            <img src="beefnoodle.jpg" alt="牛肉拌面">
+
+            <h3>牛肉拌面</h3>
+
+            <p>
+                牛肉、花生与酸菜交织出的香气，
+                总让人忍不住再来一口。
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- 便当推荐 -->
+    <section class="featured-food reverse">
+
+        <div>
+
+            <div class="food-badge">
+                📦 宿舍补给
+            </div>
+
+            <h2>宿舍楼下的幸福便当</h2>
+
+            <p>
+                不想出门的时候，
+                一份热腾腾的便当就是最好的选择。
+            </p>
+
+            <p>
+                或许大学生活的幸福感，
+                就藏在这些平凡的一餐之中。
+            </p>
+
+        </div>
+
+        <img src="braised.jpg" alt="便当">
+
+    </section>
+
+    <!-- 奶茶区域 -->
+    <section class="drink-area">
+
+        <img src="milktea.jpg" alt="奶茶">
+
+        <h2>🧋 奶茶续命计划</h2>
+
+        <p>
+            一杯奶茶，
+            为忙碌的一天画上句号。
+        </p>
+
+        <p>
+            校园探险仍在继续，
+            而美食总会在下一站等待发现。
+        </p>
+
+    </section>
+    <button id="topBtn">⬆</button>
+
+    <script>
+
+        window.onscroll = function () {
+
+            let btn = document.getElementById("topBtn");
+
+            if (document.documentElement.scrollTop > 300) {
+                btn.style.display = "block";
+            }
+            else {
+                btn.style.display = "none";
+            }
+        };
+
+        document.getElementById("topBtn").onclick = function () {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        };
+
+    </script>
+</body>
+
+</html>

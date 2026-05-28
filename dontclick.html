@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>⚠️ 请勿点击</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<h1 id="warning">
+    🚨 系统检测到好奇心过强
+</h1>
+<body class="dontclick-page">
+
+    <div class="warning-box">
+
+        <h1>🚫 我都说了不要点！</h1>
+
+        <p>
+            既然你已经来了...
+        </p>
+
+        <p>
+            那就接受神秘制裁吧。
+        </p>
+
+        <video controls>
+            <source src="secret.mp4" type="video/mp4">
+        </video>
+
+        <h2>
+            😏 看完记得保密
+        </h2>
+
+        <a href="index.html">
+            🏃 我什么都没看到
+        </a>
+
+    </div>
+<script>
+
+const texts = [
+
+"🚨 系统检测到好奇心过强",
+
+"⚠️ 你真的不听劝",
+
+"🤨 我都写请勿点击了",
+
+"😑 果然还是点进来了",
+
+"🎉 恭喜发现隐藏彩蛋"
+
+];
+
+let i = 0;
+
+setInterval(function(){
+
+    document.getElementById("warning").innerText = texts[i];
+
+    i++;
+
+    if(i >= texts.length){
+        i = 0;
+    }
+
+},2000);
+
+</script>
+</body>
+
+</html>

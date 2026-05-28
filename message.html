@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>📜 探险者留言墙</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 返回主页
+        </a>
+
+    </nav>
+
+    <section class="message-board">
+
+        <h2 class="message-title">
+
+            📜 探险者留言墙
+
+        </h2>
+
+        <p>
+            留下你的福大足迹吧！
+        </p>
+
+        <textarea id="messageInput" placeholder="写下你的留言..."></textarea>
+
+        <button id="submitBtn">
+
+            发布留言
+
+        </button>
+
+        <div id="messageList"></div>
+
+    </section>
+
+    <script>
+
+        let messages = [];
+        const savedMessages =
+
+            localStorage.getItem("fzuMessages");
+
+        if (savedMessages) {
+
+            messages = JSON.parse(savedMessages);
+
+            messages.forEach(function (msg) {
+
+                const oldMessage =
+                    document.createElement("div");
+
+                oldMessage.classList.add("message-item");
+
+                oldMessage.innerHTML =
+
+                    `
+        <h3>🧭 ${msg.text}</h3>
+
+        <p>⏰ ${msg.time}</p>
+        `;
+
+                document
+                    .getElementById("messageList")
+                    .prepend(oldMessage);
+
+            });
+        }
+        const submitBtn =
+            document.getElementById("submitBtn");
+
+        submitBtn.addEventListener("click", function () {
+
+            const messageText =
+                document.getElementById("messageInput").value;
+            if (messageText === "") {
+
+                alert("留言不能为空！");
+
+                return;
+            }
+            const newMessage =
+                document.createElement("div");
+            newMessage.classList.add("message-item");
+            const now = new Date();
+
+            const time =
+                now.toLocaleString();
+            messages.push({
+
+                text: messageText,
+
+                time: time
+
+            });
+            newMessage.innerHTML =
+
+                `
+<h3>🧭 ${messageText}</h3>
+
+<p>⏰ ${time}</p>
+
+<button class="delete-btn">
+
+删除
+
+</button>
+`;
+
+            document
+                .getElementById("messageList")
+                .prepend(newMessage);
+            localStorage.setItem(
+
+                "fzuMessages",
+
+                JSON.stringify(messages)
+
+            );
+            const deleteBtn =
+                newMessage.querySelector(".delete-btn");
+
+            deleteBtn.addEventListener("click", function () {
+
+                newMessage.remove();
+
+            });
+
+            document.getElementById("messageInput").value = "";
+
+        });
+
+    </script>
+</body>
+
+</html>
